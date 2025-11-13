@@ -17,21 +17,23 @@ function getIdFromButton(){
     }
     return id
 }
-
-async function findCountry(id){
-        console.log('---------------------------------------')
-        console.log('Llamada a la funcion FIND COUNTRY')
-        console.log('--------------------------------------')
-        try {
-            const country = await getCountry(id)
-            const region= await getRegion(id)
+function getEntireInfo(id) {
+    let countries = ""
+    getCountry(id)
+        .then((country) => {
             console.log(country, 'country')
-            console.log(region,'region')
-            salida.textContent= `El pais buscado es:  ${country} con la region : ${region}`
-    } catch (error) {
-            console.log(error, 'ERROR')
-            salida.textContent=error
-    }
+            countries = country
+            return getRegion(id)
+        })
+        .then((region) => {
+            console.log(region, 'region')
+            salida.textContent =  `El país buscado: ${countries} con la región ${region}`
+        })
+        .catch((error) => {
+            console.log("PROMISE REJECT, PASO POR EL CATCH")
+            console.error(error)
+            salida.textContent =  error
+        })
 }
 btn.addEventListener("click",()=>{
     console.log('---------------------------------------')
@@ -39,7 +41,7 @@ btn.addEventListener("click",()=>{
     console.log('--------------------------------------')
     try {
         const id =getIdFromButton()
-        findCountry(id)
+        getEntireInfo(id)
     } catch (error) {
         salida.textContent = error.messsage
     }
