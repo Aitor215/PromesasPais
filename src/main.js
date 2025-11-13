@@ -17,22 +17,24 @@ function getIdFromButton(){
     }
     return id
 }
-function getEntireInfo(id) {
-    let countries = ""
-    getCountry(id)
-        .then((country) => {
-            console.log(country, 'country')
-            countries = country
-            return getRegion(id)
+function findCountryInfo(id){
+    console.log('---------------------------------------')
+    console.log('Llamada a la funcion GET PAIS')
+    console.log('--------------------------------------')
+    Promise.all([getCountry(id),getRegion(id)])
+        .then(([country, region])=>{
+            console.log('PROMISE RESOLVE, PASO POR EL THEN')
+            console.log(country,'country')
+            console.log(region,'region')
+
+            const p = document.createElement('p')
+            p.textContent = `El país buscado es ${country} con la región: ${region}`
+            salida.replaceChildren(p)
         })
-        .then((region) => {
-            console.log(region, 'region')
-            salida.textContent =  `El país buscado: ${countries} con la región ${region}`
-        })
-        .catch((error) => {
-            console.log("PROMISE REJECT, PASO POR EL CATCH")
-            console.error(error)
-            salida.textContent =  error
+        .catch((err)=>{
+            console.log('PROMISE REJECT, PASO POR EL CATCH')
+            console.log(err,'err')
+            salida.textContent=err
         })
 }
 btn.addEventListener("click",()=>{
@@ -41,7 +43,7 @@ btn.addEventListener("click",()=>{
     console.log('--------------------------------------')
     try {
         const id =getIdFromButton()
-        getEntireInfo(id)
+        findCountryInfo(id)
     } catch (error) {
         salida.textContent = error.messsage
     }
