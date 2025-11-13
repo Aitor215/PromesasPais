@@ -1,5 +1,5 @@
-const btn = document.getElementById("userNumber")
-const salida= document.getElementById("usuarios")
+const btn = document.getElementById("countryNumber")
+const salida= document.getElementById("country")
 import { getCountry } from "./Services/getPaisService.js"
 import { getRegion } from "./Services/getRegionServicio.js"
 function getIdFromButton(){
@@ -22,7 +22,7 @@ btn.addEventListener("click",()=>{
     console.log('--------------------------------------')
     try {
         const id =getIdFromButton()
-        findEmpleado(id)
+        findCountry(id)
     } catch (error) {
         salida.textContent = error.messsage
     }
